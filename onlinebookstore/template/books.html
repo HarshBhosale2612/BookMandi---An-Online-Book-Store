@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Books</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            margin: 0;
+        }
+
+        .navbar {
+            background: #333;
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .book {
+            background: white;
+            padding: 15px;
+            margin: 15px;
+            width: 220px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .book h3 {
+            margin: 10px 0;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div>📚 Book Store</div>
+    <div>
+        <a href="{% url 'books' %}">Home</a>
+        <a href="{% url 'cart' %}">🛒 Cart</a>
+    </div>
+</div>
+
+<h1 style="text-align:center;">All Books</h1>
+
+<div class="container">
+    {% for book in books %}
+        <div class="book">
+            <h3>{{ book.title }}</h3>
+            <p>{{ book.author }}</p>
+            <p class="price">₹{{ book.price }}</p>
+
+            <a href="{% url 'add_to_cart' book.id %}" class="btn">
+                Add to Cart
+            </a>
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

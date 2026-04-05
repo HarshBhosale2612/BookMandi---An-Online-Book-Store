@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial;
+            background: #c994ed;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #1f2937;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        /* Cart Items */
+        .cart-item {
+            background: white;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .details h3 {
+            margin: 0;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .qty-btn {
+            padding: 5px 10px;
+            margin: 0 5px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .remove {
+            background: #ef4444;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .remove:hover {
+            background: #dc2626;
+        }
+
+        /* Summary */
+        .summary {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #10b981;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #059669;
+        }
+
+        .clear-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #ef4444;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .clear-btn:hover {
+            background: #dc2626;
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div>🛒 Your Cart</div>
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h1>Your Shopping Cart</h1>
+
+    {% if items %}
+        {% for item in items %}
+            <div class="cart-item">
+                <div class="details">
+                    <h3>{{ item.book.title }}</h3>
+                    <p>{{ item.book.author }}</p>
+
+                    <p>
+                        Quantity:
+                        <a href="{% url 'decrease' item.id %}" class="qty-btn">➖</a>
+                        {{ item.quantity }}
+                        <a href="{% url 'increase' item.id %}" class="qty-btn">➕</a>
+                    </p>
+
+                    <p class="price">
+                        ₹{{ item.book.price }} × {{ item.quantity }}
+                    </p>
+                </div>
+
+                <div>
+                    <a href="{% url 'remove' item.id %}" class="remove">Remove</a>
+                </div>
+            </div>
+        {% endfor %}
+
+        <!-- Summary -->
+        <div class="summary">
+            <h3>Total Items: {{ items|length }}</h3>
+            <h2>Total Price: ₹{{ total }}</h2>
+
+            <a href="{% url 'payment' %}" class="btn">Proceed to Payment</a>
+            <a href="{% url 'clear_cart' %}" class="clear-btn">Clear Cart</a>
+        </div>
+
+    {% else %}
+        <div class="empty">
+            <h2>Your cart is empty 😢</h2>
+            <a href="{% url 'home' %}" class="btn">Shop Now</a>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

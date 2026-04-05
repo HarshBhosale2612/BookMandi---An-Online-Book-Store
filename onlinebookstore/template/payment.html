@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial;
+            background: #c994ed;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* LEFT SIDE */
+        .payment-box {
+            flex: 2;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        /* Payment Options */
+        .method {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .method:hover {
+            background: #f1f5f9;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.2);
+        }
+
+        /* Tabs content */
+        .tab-content {
+            margin-top: 15px;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        input[type="text"] {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #059669;
+            transform: scale(1.02);
+        }
+
+        /* RIGHT SIDE */
+        .summary {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .item {
+            border-bottom: 1px solid #ddd;
+            padding: 8px 0;
+        }
+
+        .total {
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: right;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAYMENT SECTION -->
+    <div class="payment-box">
+        <h2>💳 Payment Options</h2>
+
+        <form method="POST" action="{% url 'payment' %}">
+            {% csrf_token %}
+
+            <h3>Select Payment Method</h3>
+
+            <!-- CARD -->
+            <div class="method">
+                <label>
+                    <input type="radio" name="payment" value="card" required>
+                    💳 Pay with Card
+                </label>
+            </div>
+
+            <!-- UPI -->
+            <div class="method">
+                <label>
+                    <input type="radio" name="payment" value="upi">
+                    📱 Pay via UPI
+                </label>
+            </div>
+
+            <!-- COD -->
+            <div class="method">
+                <label>
+                    <input type="radio" name="payment" value="cod">
+                    💵 Cash on Delivery
+                </label>
+            </div>
+
+            <!-- EXTRA INPUTS -->
+            <div class="tab-content">
+                <input type="text" placeholder="Card / UPI details (if applicable)">
+            </div>
+
+            <br>
+            <button type="submit">Pay Now</button>
+        </form>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="summary">
+        <h3>🧾 Order Summary</h3>
+
+        {% for item in items %}
+            <div class="item">
+                <p>{{ item.book.title }}</p>
+                <p>Qty: {{ item.quantity }}</p>
+            </div>
+        {% endfor %}
+
+        <div class="total">
+            Total: ₹{{ total }}
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

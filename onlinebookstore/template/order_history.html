@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #c994ed;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .order {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .Pending { color: orange; }
+        .Shipped { color: blue; }
+        .Delivered { color: green; }
+
+        a {
+            text-decoration: none;
+            color: #3b82f6;
+        }
+
+        input {
+            padding: 8px;
+            width: 250px;
+        }
+
+        .search-box button {
+            padding: 10px 15px;
+            border: none;
+            background: #a551cf;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover{
+            background:white ;
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📜 Order History</h2>
+
+    <!-- Search -->
+     <div class="search-box">
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search by Order ID">
+        <button type="submit">Search</button>
+    </form>
+    </div>
+
+    {% for order in orders %}
+        <div class="order">
+            <p><b>Order ID:</b> {{ order.order_id }}</p>
+            <p><b>Book:</b> {{ order.book.title }}</p>
+            <p><b>Quantity:</b> {{ order.quantity }}</p>
+
+            <p class="status {{ order.status }}">
+                Status: {{ order.status }}
+            </p>
+
+            <a href="{% url 'order_detail' order.order_id %}">
+                View Details →
+            </a>
+        </div>
+    {% empty %}
+        <p>No orders found</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

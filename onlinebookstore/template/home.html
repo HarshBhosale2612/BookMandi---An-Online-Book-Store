@@ -1,0 +1,229 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BookMandi</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial;
+            background: #ebc0ed;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #1f2937;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #374151;
+        }
+
+        .btn-blue { background: #3b82f6; }
+        .btn-green { background: #10b981; }
+        .btn-red { background: #ef4444; }
+
+        .user {
+            margin-left: 10px;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #4f46e5, #a667e1);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        /* Search */
+        .search-box {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .search-box input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .search-box button {
+            padding: 10px 15px;
+            border: none;
+            background: #a551cf;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Books */
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .book {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .book:hover {
+            transform: translateY(-5px);
+        }
+
+        .book img {
+            width: 150px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .price {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: #10b981;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #059669;
+        }
+
+        .result-text {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding: 20px;
+            text-align: center;
+            background: #1f2937;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div style="display:flex; align-items:center;">
+    <img src="{% static 'images/logo.png' %}" alt="logo" style="height:50px; margin-right:10px;">
+    <h2 style="margin:0;">BookMandi</h2>
+</div>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}" class="btn-blue">Home</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'cart' %}" class="btn-green">🛒 Cart</a>
+            <span class="user">👋 {{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="btn-red">Logout</a>
+            <a href="{% url 'order_history' %}" class="btn-green">Order History</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn-blue">Login</a>
+            <a href="{% url 'signup' %}" class="btn-green">Sign Up</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+    <h1>Welcome to BookMandi</h1>
+    <p>Where Every Book Finds You</p>
+</div>
+
+<!-- Search -->
+<div class="search-box">
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search books...">
+        <button type="submit">🔍 Search</button>
+    </form>
+</div>
+
+<!-- Search Result -->
+{% if request.GET.q %}
+    <p class="result-text">
+        Results for "<b>{{ request.GET.q }}</b>"
+    </p>
+{% endif %}
+
+<!-- Books -->
+<div class="container">
+    {% for book in books %}
+        <div class="book">
+
+            {% if book.image %}
+                <img src="{{ book.image.url }}">
+            {% else %}
+                <img src="https://via.placeholder.com/150x200?text=No+Image">
+            {% endif %}
+
+            <a href="{% url 'book_detail' book.id %}">
+            <h3>{{ book.title }}</h3>
+            </a>
+            <p>
+            {% for i in "12345"|slice:":book.avg_rating|floatformat:0" %}
+            ⭐
+            {% endfor %}
+            ({{ book.avg_rating|floatformat:1 }})
+            </p>
+
+            <p>{{ book.author }}</p>
+            <p class="price">₹{{ book.price }}</p>
+
+            <a href="{% url 'add_to_cart' book.id %}" class="btn">
+                Add to Cart
+            </a>
+        </div>
+    {% empty %}
+        <p style="text-align:center;">No books found</p>
+    {% endfor %}
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    
+    <p>© 2026 Online Book Store</p>
+</div>
+
+</body>
+</html>

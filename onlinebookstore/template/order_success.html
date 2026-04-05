@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #c994ed;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            margin: auto;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: green;
+        }
+
+        .order-id {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>✅ Order Placed Successfully!</h1>
+    <p>Your order has been placed.</p>
+
+    <p class="order-id">
+        Order ID: {{ order_id }}
+    </p>
+
+    <a href="{% url 'home' %}">Go to Home</a>
+    <a href="{% url 'invoice' order_id %}">
+    Download Invoices
+</a>
+</div>
+
+</body>
+</html>
